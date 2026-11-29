@@ -2,6 +2,11 @@
 
 @section('title', 'Dashboard')
 
+@section('adminlte_css')
+    @parent
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin.css') }}">
+@stop
+
 @section('content_header')
     <h3 class="fw-bold mb-2">Welcome {{ Auth::user()->name }} </h3>
     <p class="text-muted">Your business performance summary at a glance.</p>
@@ -17,48 +22,16 @@
 @endsection
 
 @section('content')
-
     <div class="row g-4">
-
         {{-- ================= ADMIN & MANAGER ================= --}}
         @role('admin|manager')
-            @include('backend.dashboard_section.dashboard_part.part_1')
-            @include('backend.dashboard_section.dashboard_part.part_2')
-            @include('backend.dashboard_section.dashboard_part.part_3')
-
-            {{-- BDT PAYMENT --}}
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="small-box bg-cyan text-white shadow-sm dashboard-box">
-                    <div class="inner">
-                        <h3>{{ $totalPayment }} Tk</h3>
-                        <p>BDT Payment</p>
-                    </div>
-                    <div class="icon">
-                        <i class="fas fa-credit-card"></i>
-                    </div>
-                    <a href="{{ route('payments.index') }}" class="small-box-footer">
-                        More Info <i class="fas fa-arrow-circle-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            {{-- Dollar Payment --}}
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="small-box bg-cyan text-white shadow-sm dashboard-box">
-                    <div class="inner">
-                        <h3>$ {{ $totalPaymentInDollar }}</h3>
-                        <p>Dollar Payment</p>
-                    </div>
-                    <div class="icon">
-                        <i class="fas fa-credit-card"></i>
-                    </div>
-                    <a href="{{ route('payments.index') }}" class="small-box-footer">
-                        More Info <i class="fas fa-arrow-circle-right"></i>
-                    </a>
-                </div>
+            <div class="row g-3 dashboard-admin-grid">
+                @include('backend.dashboard_section.dashboard_part.admin_section.part_1')
+                @include('backend.dashboard_section.dashboard_part.admin_section.part_2')
+                @include('backend.dashboard_section.dashboard_part.admin_section.part_3')
+                @include('backend.dashboard_section.dashboard_part.admin_section.part_4')
             </div>
         @endrole
-
 
         {{-- ================= CASHIER ================= --}}
         @role('cashier')

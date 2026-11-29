@@ -22,39 +22,62 @@ use App\Models\User;
 
 class DashboardController extends Controller
 {
+
     public function index()
     {
         $user = auth()->user();
 
-        // Default values (avoid undefined errors in Blade)
-        $data = [
+        $data = $this->getDefaultDashboardData();
+
+        $this->loadRoleDashboardData($data, $user);
+
+        return view('backend.dashboard_section.dashboard', $data);
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| DEFAULT DASHBOARD DATA
+|--------------------------------------------------------------------------
+*/
+
+    private function getDefaultDashboardData(): array
+    {
+        return [
+            // Invoice
             'total_invoices' => 0,
             'salesAmount' => 0,
             'receiveAmount' => 0,
             'dueAmount' => 0,
+
+            // Payment
             'totalPayment' => 0,
             'totalPaymentInDollar' => 0,
 
+            // Challan
             'total_challans' => 0,
             'total_challan_bill' => 0,
             'total_challan_unbill' => 0,
             'total_challan_foc' => 0,
 
+            // Petty Cash Amounts
             'totalPettyCashReceive' => 0,
             'totalPettyCashExpense' => 0,
             'totalPettyCashDollarReceive' => 0,
             'totalPettyCashDollarExpense' => 0,
 
+            // Petty Cash Pending
             'totalPettyCashReceivePending' => 0,
             'totalPettyCashExpensePending' => 0,
             'totalPettyCashDollarReceivePending' => 0,
             'totalPettyCashDollarExpensePending' => 0,
 
+            // Petty Cash Approved
             'totalPettyCashReceiveApproved' => 0,
             'totalPettyCashExpenseApproved' => 0,
             'totalPettyCashDollarReceiveApproved' => 0,
             'totalPettyCashDollarExpenseApproved' => 0,
 
+            // Petty Cash Rejected
             'totalPettyCashReceiveRejected' => 0,
             'totalPettyCashExpenseRejected' => 0,
             'totalPettyCashDollarReceiveRejected' => 0,
@@ -66,109 +89,165 @@ class DashboardController extends Controller
             'damaged_products' => 0,
             'expired_products' => 0,
         ];
+    }
 
-        /*
-    |--------------------------------------------------------------------------
-    | ADMIN & MANAGER
-    |--------------------------------------------------------------------------
-    */
+    /*
+|--------------------------------------------------------------------------
+| ROLE-BASED DASHBOARD DATA
+|--------------------------------------------------------------------------
+*/
+
+    private function loadRoleDashboardData(array &$data, $user): void
+    {
         if ($user->hasRole(['admin', 'manager'])) {
 
-            $data['total_invoices'] = Invoice::count();
-            $data['salesAmount'] = Invoice::sum('total');
-            $data['receiveAmount'] = Invoice::sum('paid_amount');
+            $this->loadAdminManagerData($data);
+        } elseif ($user->hasRole('cashier')) {
 
-            $data['totalPayment'] = Payment::sum('paid_amount');
-            $data['totalPaymentInDollar'] = Payment::sum('dollar_amount');
+            $this->loadCashierData($data);
+        } elseif ($user->hasRole('inventory_manager')) {
 
-            $data['dueAmount'] = Invoice::where('status', 0)
-                ->selectRaw('SUM(total - paid_amount) as due')
-                ->value('due');
+            $this->loadInventoryManagerData($data);
+        } elseif ($user->hasRole('accountant')) {
 
-            // Challan
-            $data['total_challans'] = Challan::count();
-            $data['total_challan_bill'] = ChallanItem::sum('challan_bill');
-            $data['total_challan_unbill'] = ChallanItem::sum('challan_unbill');
-            $data['total_challan_foc'] = ChallanItem::sum('challan_foc');
-
-            // Petty Cash (ALL)
-            $this->loadPettyCashData($data);
+            $this->loadAccountantData($data);
         }
-
-        /*
-    |--------------------------------------------------------------------------
-    | CASHIER
-    |--------------------------------------------------------------------------
-    */ elseif ($user->hasRole('cashier')) {
-
-            $data['total_invoices'] = Invoice::count();
-            $data['salesAmount'] = Invoice::sum('total');
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | INVENTORY MANAGER
-    |--------------------------------------------------------------------------
-    */ elseif ($user->hasRole('inventory_manager')) {
-
-            $data['total_products'] = Product::count();
-            $data['total_stock_movements'] = StockMovement::count();
-            $data['damaged_products'] = ProductDamage::count();
-            $data['expired_products'] = ProductExpiry::count();
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | ACCOUNTANT
-    |--------------------------------------------------------------------------
-    */ elseif ($user->hasRole('accountant')) {
-
-            $data['salesAmount'] = Invoice::sum('total');
-            $data['receiveAmount'] = Invoice::sum('paid_amount');
-
-            $data['dueAmount'] = Invoice::where('status', 0)
-                ->selectRaw('SUM(total - paid_amount) as due')
-                ->value('due');
-
-            $data['totalPayment'] = Payment::sum('paid_amount');
-
-            // Petty Cash
-            $this->loadPettyCashData($data);
-        }
-
-        return view('backend.dashboard_section.dashboard', $data);
     }
 
-    private function loadPettyCashData(&$data)
+    /*
+|--------------------------------------------------------------------------
+| ADMIN & MANAGER
+|--------------------------------------------------------------------------
+*/
+
+    private function loadAdminManagerData(array &$data): void
     {
-        // MAIN
-        $data['totalPettyCashReceive'] = PettyCash::where('type', 'receive')->where('currency', 'BDT')->where('status', 'approved')->sum('amount');
-        $data['totalPettyCashExpense'] = PettyCash::where('type', 'expense')->where('currency', 'BDT')->where('status', 'approved')->sum('amount');
+        // Invoice
+        $data['total_invoices'] = Invoice::count();
+        $data['salesAmount'] = Invoice::sum('total');
+        $data['receiveAmount'] = Invoice::sum('paid_amount');
 
-        $data['totalPettyCashDollarReceive'] = PettyCash::where('type', 'receive')->where('currency', 'USD')->where('status', 'approved')->sum('amount_in_dollar');
-        $data['totalPettyCashDollarExpense'] = PettyCash::where('type', 'expense')->where('currency', 'USD')->where('status', 'approved')->sum('amount_in_dollar');
+        // Payment
+        $data['totalPayment'] = Payment::sum('paid_amount');
+        $data['totalPaymentInDollar'] = Payment::sum('dollar_amount');
 
-        // PENDING
-        $data['totalPettyCashReceivePending'] = PettyCash::where('type', 'receive')->where('currency', 'BDT')->where('status', 'pending')->count();
-        $data['totalPettyCashExpensePending'] = PettyCash::where('type', 'expense')->where('currency', 'BDT')->where('status', 'pending')->count();
+        // Due
+        $data['dueAmount'] = Invoice::where('status', 0)
+            ->selectRaw('SUM(total - paid_amount) as due')
+            ->value('due') ?? 0;
 
-        $data['totalPettyCashDollarReceivePending'] = PettyCash::where('type', 'receive')->where('currency', 'USD')->where('status', 'pending')->count();
-        $data['totalPettyCashDollarExpensePending'] = PettyCash::where('type', 'expense')->where('currency', 'USD')->where('status', 'pending')->count();
+        // Challan
+        $data['total_challans'] = Challan::count();
+        $data['total_challan_bill'] = ChallanItem::sum('challan_bill');
+        $data['total_challan_unbill'] = ChallanItem::sum('challan_unbill');
+        $data['total_challan_foc'] = ChallanItem::sum('challan_foc');
 
-        // APPROVED
-        $data['totalPettyCashReceiveApproved'] = PettyCash::where('type', 'receive')->where('currency', 'BDT')->where('status', 'approved')->count();
-        $data['totalPettyCashExpenseApproved'] = PettyCash::where('type', 'expense')->where('currency', 'BDT')->where('status', 'approved')->count();
-
-        $data['totalPettyCashDollarReceiveApproved'] = PettyCash::where('type', 'receive')->where('currency', 'USD')->where('status', 'approved')->count();
-        $data['totalPettyCashDollarExpenseApproved'] = PettyCash::where('type', 'expense')->where('currency', 'USD')->where('status', 'approved')->count();
-
-        // REJECTED
-        $data['totalPettyCashReceiveRejected'] = PettyCash::where('type', 'receive')->where('currency', 'BDT')->where('status', 'rejected')->count();
-        $data['totalPettyCashExpenseRejected'] = PettyCash::where('type', 'expense')->where('currency', 'BDT')->where('status', 'rejected')->count();
-
-        $data['totalPettyCashDollarReceiveRejected'] = PettyCash::where('type', 'receive')->where('currency', 'USD')->where('status', 'rejected')->count();
-        $data['totalPettyCashDollarExpenseRejected'] = PettyCash::where('type', 'expense')->where('currency', 'USD')->where('status', 'rejected')->count();
+        // Petty Cash
+        $this->loadPettyCashData($data);
     }
+
+    /*
+|--------------------------------------------------------------------------
+| CASHIER
+|--------------------------------------------------------------------------
+*/
+
+    private function loadCashierData(array &$data): void
+    {
+        $data['total_invoices'] = Invoice::count();
+        $data['salesAmount'] = Invoice::sum('total');
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| INVENTORY MANAGER
+|--------------------------------------------------------------------------
+*/
+
+    private function loadInventoryManagerData(array &$data): void
+    {
+        $data['total_products'] = Product::count();
+        $data['total_stock_movements'] = StockMovement::count();
+        $data['damaged_products'] = ProductDamage::count();
+        $data['expired_products'] = ProductExpiry::count();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| ACCOUNTANT
+|--------------------------------------------------------------------------
+*/
+
+    private function loadAccountantData(array &$data): void
+    {
+        // Invoice
+        $data['salesAmount'] = Invoice::sum('total');
+        $data['receiveAmount'] = Invoice::sum('paid_amount');
+
+        // Due
+        $data['dueAmount'] = Invoice::where('status', 0)
+            ->selectRaw('SUM(total - paid_amount) as due')
+            ->value('due') ?? 0;
+
+        // Payment
+        $data['totalPayment'] = Payment::sum('paid_amount');
+
+        // Petty Cash
+        $this->loadPettyCashData($data);
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| PETTY CASH DATA
+|--------------------------------------------------------------------------
+*/
+
+    private function loadPettyCashData(array &$data): void
+    {
+        // MAIN AMOUNTS - APPROVED ONLY
+        $data['totalPettyCashReceive'] = PettyCash::where('type', 'receive')
+            ->where('currency', 'BDT')
+            ->where('status', 'approved')
+            ->sum('amount');
+
+        $data['totalPettyCashExpense'] = PettyCash::where('type', 'expense')
+            ->where('currency', 'BDT')
+            ->where('status', 'approved')
+            ->sum('amount');
+
+        $data['totalPettyCashDollarReceive'] = PettyCash::where('type', 'receive')
+            ->where('currency', 'USD')
+            ->where('status', 'approved')
+            ->sum('amount_in_dollar');
+
+        $data['totalPettyCashDollarExpense'] = PettyCash::where('type', 'expense')
+            ->where('currency', 'USD')
+            ->where('status', 'approved')
+            ->sum('amount_in_dollar');
+
+        // STATUS COUNTS
+        $statuses = ['pending', 'approved', 'rejected'];
+        $types = ['receive', 'expense'];
+        $currencies = ['BDT', 'USD'];
+
+        foreach ($statuses as $status) {
+            foreach ($types as $type) {
+                foreach ($currencies as $currency) {
+
+                    $key = 'totalPettyCash'
+                        . ($currency === 'USD' ? 'Dollar' : '')
+                        . ucfirst($type)
+                        . ucfirst($status);
+
+                    $data[$key] = PettyCash::where('type', $type)
+                        ->where('currency', $currency)
+                        ->where('status', $status)
+                        ->count();
+                }
+            }
+        }
+    }
+
 
     public function system_index()
     {
@@ -250,22 +329,22 @@ class DashboardController extends Controller
         ));
     }
 
-        public function viewTable($table)
-        {
-            if (!Schema::hasTable($table)) {
-                abort(404);
-            }
-
-            if (request()->ajax()) {
-                $query = DB::table($table)->latest();
-
-                return DataTables::of($query)
-                    ->addIndexColumn()
-                    ->make(true);
-            }
-
-            return view('backend.dashboard_section.table_view', compact('table'));
+    public function viewTable($table)
+    {
+        if (!Schema::hasTable($table)) {
+            abort(404);
         }
+
+        if (request()->ajax()) {
+            $query = DB::table($table)->latest();
+
+            return DataTables::of($query)
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('backend.dashboard_section.table_view', compact('table'));
+    }
 
     public function truncateTable(Request $request)
     {
