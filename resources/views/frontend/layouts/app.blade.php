@@ -23,7 +23,6 @@
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     {{-- HEADER CSS --}}
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/header_part/header_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/header_part/header_topbar.css') }}">
@@ -122,7 +121,7 @@
     <!-- Bootstrap JS + dependencies -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    
+
     {{--  CURRENT DATE & TIME --}}
     @if (!request()->is('login'))
         <script src="{{ asset('js/frontend/custom_datetime.js') }}" defer></script>
