@@ -1,0 +1,59 @@
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 991.98px) {
+    .dashboard-admin-grid .dashboard-box {
+        min-height: 145px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .content-header h3 {
+        font-size: 21px;
+    }
+
+    .dashboard-admin-grid .dashboard-box .inner {
+        padding: 20px 17px 14px;
+    }
+
+    .dashboard-admin-grid .dashboard-box .inner h3 {
+        font-size: 23px;
+    }
+
+    .dashboard-admin-grid .dashboard-box .icon {
+        top: 17px;
+        right: 15px;
+        width: 39px;
+        height: 39px;
+    }
+
+    .dashboard-admin-grid .dashboard-box .icon i {
+        font-size: 18px;
+    }
+
+    .dashboard-admin-grid .dashboard-box .small-box-footer {
+        padding: 10px 17px;
+    }
+
+    .dashboard-welcome {
+        padding: 19px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-admin-grid .dashboard-box,
+    .dashboard-admin-grid .dashboard-box *,
+    .dashboard-welcome {
+        transition: none !important;
+    }
+
+    .dashboard-admin-grid .dashboard-box:hover {
+        transform: none;
+    }
+}
