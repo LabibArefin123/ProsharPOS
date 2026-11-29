@@ -1,33 +1,24 @@
 /* ==========================================
-   PREMIUM STATISTIC BOX
+   PREMIUM STATISTIC BOXES
 ========================================== */
-
 .dashboard-admin-grid .dashboard-box {
     position: relative;
-    width: 100%;
-    min-height: 154px;
-    overflow: hidden;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
-    background: var(--dashboard-surface) !important;
+    width: 100%;
+    min-height: 154px;
+    overflow: hidden;
     color: var(--dashboard-text) !important;
-
+    background: var(--dashboard-surface) !important;
     border: 1px solid var(--dashboard-border);
     border-radius: var(--dashboard-radius);
-
     box-shadow: var(--dashboard-shadow);
-
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease,
         border-color 0.3s ease;
 }
-
-/* Colored accent line */
-
 .dashboard-admin-grid .dashboard-box::before {
     content: "";
     position: absolute;
@@ -37,92 +28,64 @@
     height: 4px;
     background: var(--dashboard-accent, var(--dashboard-primary));
 }
-
-/* Accent colors */
-
 .dashboard-admin-grid .bg-primary {
     --dashboard-accent: #2563eb;
 }
-
 .dashboard-admin-grid .bg-success {
     --dashboard-accent: #10b981;
 }
-
 .dashboard-admin-grid .bg-indigo {
     --dashboard-accent: #6366f1;
 }
-
 .dashboard-admin-grid .bg-danger {
     --dashboard-accent: #ef4444;
 }
-
 .dashboard-admin-grid .bg-warning {
     --dashboard-accent: #f59e0b;
 }
-
 .dashboard-admin-grid .bg-info {
     --dashboard-accent: #0ea5e9;
 }
-
 .dashboard-admin-grid .bg-pink {
     --dashboard-accent: #ec4899;
 }
-
 .dashboard-admin-grid .bg-purple {
     --dashboard-accent: #8b5cf6;
 }
-
 .dashboard-admin-grid .bg-orange {
     --dashboard-accent: #f97316;
 }
-
 .dashboard-admin-grid .bg-lime {
     --dashboard-accent: #84cc16;
 }
-
 .dashboard-admin-grid .bg-cyan {
     --dashboard-accent: #06b6d4;
 }
-
 .dashboard-admin-grid .bg-secondary {
     --dashboard-accent: #64748b;
 }
-
-/* Hover effect */
-
 .dashboard-admin-grid .dashboard-box:hover {
     transform: translateY(-5px);
     border-color: rgba(37, 99, 235, 0.2);
     box-shadow: var(--dashboard-shadow-hover);
 }
-
-/* ==========================================
-   BOX CONTENT
-========================================== */
-
 .dashboard-admin-grid .dashboard-box .inner {
     position: relative;
     z-index: 2;
     padding: 23px 22px 16px;
 }
-
 .dashboard-admin-grid .dashboard-box .inner h3 {
     margin: 0 0 9px;
     color: var(--dashboard-text) !important;
-
     font-size: clamp(23px, 2vw, 29px);
     font-weight: 800;
     letter-spacing: -0.8px;
     line-height: 1.2;
-
     overflow-wrap: anywhere;
 }
-
 .dashboard-admin-grid .dashboard-box .inner p {
     margin: 0;
     color: var(--dashboard-muted) !important;
-
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.1px;
 }

@@ -1,0 +1,67 @@
+/* ==========================================
+   TOP SELLING PRODUCTS
+========================================== */
+.dashboard-product-list {
+    display: flex;
+    flex-direction: column;
+}
+.dashboard-product-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f2f6;
+}
+.dashboard-product-item:first-child {
+    padding-top: 0;
+}
+.dashboard-product-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.dashboard-product-rank {
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--dashboard-primary);
+    background: var(--dashboard-primary-soft);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+}
+.dashboard-product-details {
+    flex: 1;
+    min-width: 0;
+}
+.dashboard-product-details strong {
+    display: block;
+    overflow: hidden;
+    color: var(--dashboard-text);
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dashboard-product-details span {
+    display: block;
+    margin-top: 4px;
+    color: var(--dashboard-muted);
+    font-size: 10px;
+}
+.dashboard-product-quantity {
+    flex: 0 0 auto;
+    color: var(--dashboard-text);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+}
+.dashboard-product-quantity small {
+    display: block;
+    margin-top: 3px;
+    color: var(--dashboard-muted);
+    font-size: 10px;
+    font-weight: 500;
+}

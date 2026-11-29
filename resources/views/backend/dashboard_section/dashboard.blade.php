@@ -1,56 +1,113 @@
 @extends('adminlte::page')
 
-@section('title', 'Dashboard')
+@section('title', 'Business Dashboard')
 
 @section('adminlte_css')
     @parent
-    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_header.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_header.css')) }}">
+    {{-- Dashboard Variables --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_variables.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_variables.css')) }}">
+    {{-- Dashboard Layout --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_layout.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_layout.css')) }}">
+    {{-- Dashboard Welcome --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_welcome.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_welcome.css')) }}">
+    {{-- Dashboard Statistics --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_summary.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_summary.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics.css')) }}">
+    {{-- Dashboard Components --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_components.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_components.css')) }}">
+    {{-- Dashboard Sections --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_sales.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_sales.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_activity.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_activity.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_inventory.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_inventory.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_approvals.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_approvals.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_products.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_products.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_quick_actions.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_quick_actions.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics_modal.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics_modal.css')) }}">
+    {{-- Blade Class Compatibility --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css')) }}">
+    {{-- Responsive --}}
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_resp.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_resp.css')) }}">
 @stop
 
-@section('content_header')
-    <h3 class="fw-bold mb-2">Welcome {{ Auth::user()->name }} </h3>
-    <p class="text-muted">Your business performance summary at a glance.</p>
 
-    <div class="mt-2 p-2 bg-light">
-        <p class="mb-1">
-            💡 ProsharPOS is ready to help you manage sales, track inventory, and keep your customers happy!
-        </p>
-        <p class="mb-0 small text-muted">
-            Tip: Check your daily sales and pending orders to stay on top of your business.
-        </p>
+@section('content_header')
+    <div class="dashboard-welcome-header">
+        <div>
+            <h3>
+                Welcome back, {{ Auth::user()->name }}
+            </h3>
+            <p>
+                Here's what's happening with your business today.
+            </p>
+        </div>
+
+        <div class="dashboard-header-actions">
+            <a href="{{ route('user_profile_edit') }}" class="dashboard-header-btn profile-btn">
+                <i class="fas fa-user-edit"></i>
+                Edit Profile
+            </a>
+
+            <a href="{{ route('payments.history') }}" class="dashboard-header-btn history-btn">
+                <i class="fas fa-history"></i>
+                Transaction History
+            </a>
+
+            <div class="dashboard-current-date">
+                <i class="far fa-calendar-alt"></i>
+                {{ now()->format('l, d F Y') }}
+            </div>
+        </div>
     </div>
-@endsection
+@stop
+
 
 @section('content')
-    <div class="row g-4">
-        {{-- ================= ADMIN & MANAGER ================= --}}
-        @role('admin|manager')
-            <div class="row g-3 dashboard-admin-grid">
-                @include('backend.dashboard_section.dashboard_part.admin_section.part_1')
-                @include('backend.dashboard_section.dashboard_part.admin_section.part_2')
-                @include('backend.dashboard_section.dashboard_part.admin_section.part_3')
-                @include('backend.dashboard_section.dashboard_part.admin_section.part_4')
-            </div>
-        @endrole
+    {{-- ADMIN & MANAGER --}}
+    @role('admin|manager')
+        @include('backend.dashboard_section.dashboard_part.admin_section.overview')
+    @endrole
 
-        {{-- ================= CASHIER ================= --}}
-        @role('cashier')
-            {{-- Only Invoice + Sales --}}
+    {{-- CASHIER --}}
+    @role('cashier')
+        <div class="dashboard-role-content">
             @include('backend.dashboard_section.dashboard_part.cashier_section.part_1')
-        @endrole
+        </div>
+    @endrole
 
-        {{-- ================= INVENTORY MANAGER ================= --}}
-        @role('inventory_manager')
-            {{-- You can connect real data later --}}
+    {{-- INVENTORY MANAGER --}}
+    @role('inventory_manager')
+        <div class="dashboard-role-content">
             @include('backend.dashboard_section.dashboard_part.inventory_manager_section.part_1')
-        @endrole
+        </div>
+    @endrole
 
-        {{-- ================= ACCOUNTANT ================= --}}
-        @role('accountant')
-            {{-- Sales (optional) --}}
+    {{-- ACCOUNTANT --}}
+    @role('accountant')
+        <div class="dashboard-role-content">
             @include('backend.dashboard_section.dashboard_part.accountant_section.part_1')
-            {{-- Petty Cash --}}
             @include('backend.dashboard_section.dashboard_part.accountant_section.part_2')
-        @endrole
-    </div>
-@endsection
+        </div>
+    @endrole
+@stop
+
+@section('adminlte_js')
+    @parent
+    <script src="{{ asset('js/backend/dashboard_page/admin_sales_chart.js') }}"></script>
+@stop

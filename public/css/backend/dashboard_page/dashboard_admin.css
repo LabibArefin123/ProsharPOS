@@ -1,6 +1,13 @@
 @import url("./dashboard_admin_parts/_dashboard_variables.css");
 @import url("./dashboard_admin_parts/_dashboard_layout.css");
+@import url("./dashboard_admin_parts/_dashboard_welcome.css");
 @import url("./dashboard_admin_parts/_dashboard_statistics.css");
 @import url("./dashboard_admin_parts/_dashboard_components.css");
-@import url("./dashboard_admin_parts/_dashboard_welcome.css");
+@import url("./dashboard_admin_parts/_dashboard_sales.css");
+@import url("./dashboard_admin_parts/_dashboard_activity.css");
+@import url("./dashboard_admin_parts/_dashboard_inventory.css");
+@import url("./dashboard_admin_parts/_dashboard_approvals.css");
+@import url("./dashboard_admin_parts/_dashboard_products.css");
+@import url("./dashboard_admin_parts/_dashboard_quick_actions.css");
+@import url("./dashboard_admin_parts/_dashboard_statistics_modal.css");
 @import url("./dashboard_admin_parts/_dashboard_resp.css");

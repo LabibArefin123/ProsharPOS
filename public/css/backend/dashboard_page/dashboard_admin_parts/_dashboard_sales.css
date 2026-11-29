@@ -1,0 +1,76 @@
+/* ==========================================
+   SALES PERFORMANCE
+========================================== */
+.dashboard-sales-panel {
+    overflow: hidden;
+}
+.dashboard-sales-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.dashboard-sales-controls .btn {
+    padding: 6px 11px;
+    color: var(--dashboard-muted);
+    background: #f8fafc;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+.dashboard-sales-controls .btn.active,
+.dashboard-sales-controls .btn:hover {
+    color: #fff;
+    background: var(--dashboard-primary);
+    border-color: var(--dashboard-primary);
+}
+.dashboard-sales-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 18px;
+}
+.dashboard-sales-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.dashboard-sales-metric span {
+    color: var(--dashboard-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+.dashboard-sales-metric strong {
+    color: var(--dashboard-text);
+    font-size: 20px;
+    font-weight: 800;
+}
+.dashboard-sales-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: max-content;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.dashboard-sales-change.positive {
+    color: #059669;
+    background: #ecfdf5;
+}
+.dashboard-sales-change.negative {
+    color: #dc2626;
+    background: #fef2f2;
+}
+.dashboard-sales-chart {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+}
+.dashboard-sales-chart canvas {
+    width: 100% !important;
+    max-height: 300px;
+}

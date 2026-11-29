@@ -1,0 +1,78 @@
+/* ==========================================
+   INVENTORY ALERTS
+========================================== */
+.dashboard-inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.dashboard-inventory-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    background: #fafbfd;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 12px;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+.dashboard-inventory-card:hover {
+    background: #fff;
+    border-color: #d8e4f5;
+    transform: translateY(-2px);
+}
+.dashboard-inventory-icon {
+    flex: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    font-size: 15px;
+}
+.dashboard-inventory-icon.low-stock {
+    color: #d97706;
+    background: #fffbeb;
+}
+.dashboard-inventory-icon.out-stock {
+    color: #dc2626;
+    background: #fef2f2;
+}
+.dashboard-inventory-icon.damaged {
+    color: #ea580c;
+    background: #fff7ed;
+}
+.dashboard-inventory-icon.expired {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+.dashboard-inventory-info {
+    flex: 1;
+    min-width: 0;
+}
+.dashboard-inventory-info span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--dashboard-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+.dashboard-inventory-info strong {
+    display: block;
+    color: var(--dashboard-text);
+    font-size: 21px;
+    font-weight: 800;
+}
+.dashboard-inventory-info a {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--dashboard-primary);
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}

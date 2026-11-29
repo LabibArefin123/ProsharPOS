@@ -1,121 +1,90 @@
 /* ==========================================
    STATISTIC BOX ICON
 ========================================== */
-
 .dashboard-admin-grid .dashboard-box .icon {
     position: absolute;
     top: 20px;
     right: 20px;
-
-    width: 46px;
-    height: 46px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
+    width: 46px;
+    height: 46px;
     background: color-mix(in srgb, var(--dashboard-accent) 11%, white);
-
     border-radius: 13px;
-
     opacity: 1;
     transition: transform 0.3s ease;
 }
-
 .dashboard-admin-grid .dashboard-box .icon i {
     position: static;
-    font-size: 21px;
     color: var(--dashboard-accent);
+    font-size: 21px;
     opacity: 1;
 }
-
 .dashboard-admin-grid .dashboard-box:hover .icon {
     transform: scale(1.08) rotate(-5deg);
 }
-
 /* ==========================================
-   MORE INFO FOOTER
+   STATISTIC BOX FOOTER
 ========================================== */
-
 .dashboard-admin-grid .dashboard-box .small-box-footer {
     position: relative;
     z-index: 2;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 11px 22px;
-
-    background: #fafbfd !important;
     color: var(--dashboard-muted) !important;
-
+    background: #fafbfd !important;
     border-top: 1px solid #f0f2f6;
-
     font-size: 11px;
     font-weight: 700;
     text-align: left;
-
     transition:
         background 0.25s ease,
         color 0.25s ease;
 }
-
 .dashboard-admin-grid .dashboard-box .small-box-footer i {
     color: var(--dashboard-accent);
     transition: transform 0.25s ease;
 }
-
 .dashboard-admin-grid .dashboard-box:hover .small-box-footer {
-    background: #f1f6ff !important;
     color: var(--dashboard-primary) !important;
+    background: #f1f6ff !important;
 }
-
 .dashboard-admin-grid .dashboard-box:hover .small-box-footer i {
     transform: translateX(4px);
 }
-
 /* ==========================================
    PETTY CASH STATUS POPUP
 ========================================== */
-
 .dashboard-admin-grid .dashboard-box .pending-float {
     position: absolute;
     z-index: 20;
     top: 75px;
     right: 14px;
-
+    display: block;
     min-width: 175px;
     padding: 13px 15px;
-
-    display: block;
-
+    color: #fff;
     background: #172033;
-    color: #ffffff;
-
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 11px;
-
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
-
     font-size: 11px;
     line-height: 2;
-
     opacity: 0;
     visibility: hidden;
     transform: translateY(7px);
-
     transition:
         opacity 0.2s ease,
         visibility 0.2s ease,
         transform 0.2s ease;
 }
-
 .dashboard-admin-grid .dashboard-box .pending-float strong {
     color: #cbd5e1;
     font-weight: 700;
 }
-
 .dashboard-admin-grid .dashboard-box:hover .pending-float,
 .dashboard-admin-grid .dashboard-box:focus-within .pending-float {
     opacity: 1;

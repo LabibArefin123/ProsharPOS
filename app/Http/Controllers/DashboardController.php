@@ -8,15 +8,19 @@ use App\Models\ProductDamage;
 use App\Models\ProductExpiry;
 use App\Models\StockMovement;
 use App\Models\Invoice;
+use App\Models\InvoiceItem;
 use App\Models\PettyCash;
 use App\Models\Challan;
 use App\Models\ChallanItem;
 use App\Models\Payment;
+use App\Models\Storage;
 use Illuminate\Support\Facades\Auth;
-
+use Carbon\Carbon;
+use Carbon\CarbonPeriod;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use Spatie\Activitylog\Models\Activity;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\User;
 
@@ -88,14 +92,28 @@ class DashboardController extends Controller
             'total_stock_movements' => 0,
             'damaged_products' => 0,
             'expired_products' => 0,
+            // Dashboard overview
+            'pending_approvals' => 0,
+
+            // Sales chart
+            'sales_chart' => [],
+
+            // Recent activity
+            'recent_activities' => collect(),
+
+            // Inventory alerts
+            'low_stock_products' => 0,
+            'out_of_stock_products' => 0,
+
+            // Pending approvals list
+            'pending_approval_list' => collect(),
+
+            // Top-selling products
+            'top_selling_products' => collect(),
         ];
     }
 
-    /*
-|--------------------------------------------------------------------------
-| ROLE-BASED DASHBOARD DATA
-|--------------------------------------------------------------------------
-*/
+    /*ROLE-BASED DASHBOARD DATA*/
 
     private function loadRoleDashboardData(array &$data, $user): void
     {
@@ -114,36 +132,266 @@ class DashboardController extends Controller
         }
     }
 
-    /*
-|--------------------------------------------------------------------------
-| ADMIN & MANAGER
-|--------------------------------------------------------------------------
-*/
+    private function getSalesComparison(
+        int $period,
+        string $unit
+    ): array {
 
+        $now = Carbon::now();
+
+        if ($unit === 'month') {
+
+            $currentStart = $now->copy()
+                ->startOfMonth()
+                ->subMonths($period - 1);
+
+            $currentEnd = $now->copy()->endOfMonth();
+
+            $previousStart = $currentStart->copy()
+                ->subMonths($period);
+
+            $previousEnd = $currentStart->copy()
+                ->subDay();
+        } else {
+
+            $currentStart = $now->copy()
+                ->startOfDay()
+                ->subDays($period - 1);
+
+            $currentEnd = $now->copy()->endOfDay();
+
+            $previousStart = $currentStart->copy()
+                ->subDays($period);
+
+            $previousEnd = $currentStart->copy()
+                ->subSecond();
+        }
+
+        $currentSales = Invoice::whereBetween(
+            'invoice_date',
+            [$currentStart, $currentEnd]
+        )
+            ->selectRaw(
+                $unit === 'month'
+                    ? 'YEAR(invoice_date) as year, MONTH(invoice_date) as period, SUM(total) as total'
+                    : 'DATE(invoice_date) as period, SUM(total) as total'
+            )
+            ->groupByRaw(
+                $unit === 'month'
+                    ? 'YEAR(invoice_date), MONTH(invoice_date)'
+                    : 'DATE(invoice_date)'
+            )
+            ->get();
+
+        $previousSales = Invoice::whereBetween(
+            'invoice_date',
+            [$previousStart, $previousEnd]
+        )
+            ->selectRaw(
+                $unit === 'month'
+                    ? 'YEAR(invoice_date) as year, MONTH(invoice_date) as period, SUM(total) as total'
+                    : 'DATE(invoice_date) as period, SUM(total) as total'
+            )
+            ->groupByRaw(
+                $unit === 'month'
+                    ? 'YEAR(invoice_date), MONTH(invoice_date)'
+                    : 'DATE(invoice_date)'
+            )
+            ->get();
+
+        $labels = [];
+        $current = [];
+        $previous = [];
+
+        for ($i = 0; $i < $period; $i++) {
+
+            if ($unit === 'month') {
+
+                $date = $currentStart->copy()->addMonths($i);
+
+                $key = $date->format('Y-n');
+
+                $labels[] = $date->format('M Y');
+
+                $currentRow = $currentSales->first(
+                    fn($row) => $row->year == $date->year
+                        && $row->period == $date->month
+                );
+
+                $previousDate = $date->copy()->subMonths($period);
+
+                $previousRow = $previousSales->first(
+                    fn($row) => $row->year == $previousDate->year
+                        && $row->period == $previousDate->month
+                );
+            } else {
+
+                $date = $currentStart->copy()->addDays($i);
+
+                $key = $date->toDateString();
+
+                $labels[] = $date->format('D');
+
+                $currentRow = $currentSales->first(
+                    fn($row) => $row->period === $key
+                );
+
+                $previousDate = $date->copy()->subDays($period);
+
+                $previousRow = $previousSales->first(
+                    fn($row) => $row->period === $previousDate->toDateString()
+                );
+            }
+
+            $current[] = (float) ($currentRow->total ?? 0);
+
+            $previous[] = (float) ($previousRow->total ?? 0);
+        }
+
+        $currentTotal = array_sum($current);
+
+        $previousTotal = array_sum($previous);
+
+        $percentage = $previousTotal > 0
+            ? (($currentTotal - $previousTotal) / $previousTotal) * 100
+            : ($currentTotal > 0 ? 100 : 0);
+
+        return [
+            'labels' => $labels,
+            'current' => $current,
+            'previous' => $previous,
+            'current_total' => $currentTotal,
+            'previous_total' => $previousTotal,
+            'percentage' => round($percentage, 2),
+        ];
+    }
+
+    /*ADMIN & MANAGER*/
     private function loadAdminManagerData(array &$data): void
     {
-        // Invoice
+        // ==========================================
+        // FINANCIAL OVERVIEW
+        // ==========================================
+
         $data['total_invoices'] = Invoice::count();
+
         $data['salesAmount'] = Invoice::sum('total');
+
         $data['receiveAmount'] = Invoice::sum('paid_amount');
 
-        // Payment
         $data['totalPayment'] = Payment::sum('paid_amount');
+
         $data['totalPaymentInDollar'] = Payment::sum('dollar_amount');
 
-        // Due
         $data['dueAmount'] = Invoice::where('status', 0)
             ->selectRaw('SUM(total - paid_amount) as due')
             ->value('due') ?? 0;
 
-        // Challan
+        // ==========================================
+        // CHALLAN STATISTICS
+        // ==========================================
+
         $data['total_challans'] = Challan::count();
+
         $data['total_challan_bill'] = ChallanItem::sum('challan_bill');
+
         $data['total_challan_unbill'] = ChallanItem::sum('challan_unbill');
+
         $data['total_challan_foc'] = ChallanItem::sum('challan_foc');
 
-        // Petty Cash
+        // ==========================================
+        // PETTY CASH
+        // ==========================================
+
         $this->loadPettyCashData($data);
+
+        // ==========================================
+        // PENDING APPROVALS
+        // ==========================================
+
+        $data['pending_approvals'] = PettyCash::where('status', 'pending')
+            ->count();
+
+        $data['pending_approval_list'] = PettyCash::with([
+            'user',
+            'category',
+        ])
+            ->where('status', 'pending')
+            ->latest()
+            ->take(5)
+            ->get();
+
+        // ==========================================
+        // INVENTORY ALERTS
+        // ==========================================
+
+        $data['total_products'] = Product::count();
+
+        $data['total_stock_movements'] = StockMovement::count();
+
+        $data['damaged_products'] = Storage::where('is_damaged', true)
+            ->count();
+
+        $data['expired_products'] = Storage::where('is_expired', true)
+            ->count();
+
+        $data['out_of_stock_products'] = Storage::where(
+            'stock_quantity',
+            '<=',
+            0
+        )->count();
+
+        $data['low_stock_products'] = Storage::where(
+            'stock_quantity',
+            '>',
+            0
+        )
+            ->whereRaw(
+                'stock_quantity <= COALESCE(NULLIF(minimum_stock_level, 0), alert_quantity)'
+            )
+            ->count();
+
+        // ==========================================
+        // SALES PERFORMANCE
+        // ==========================================
+
+        $data['sales_chart'] = [
+            '7days' => $this->getSalesComparison(7, 'day'),
+            '30days' => $this->getSalesComparison(30, 'day'),
+            '12months' => $this->getSalesComparison(12, 'month'),
+        ];
+
+        // ==========================================
+        // RECENT BUSINESS ACTIVITY
+        // ==========================================
+
+        $data['recent_activities'] = Activity::with('causer')
+            ->latest()
+            ->take(8)
+            ->get();
+
+        // ==========================================
+        // TOP SELLING PRODUCTS
+        // ==========================================
+
+        $data['top_selling_products'] = InvoiceItem::query()
+            ->join('products', 'invoice_items.product_id', '=', 'products.id')
+            ->join('invoices', 'invoice_items.invoice_id', '=', 'invoices.id')
+            ->select(
+                'products.id',
+                'products.name',
+                'products.sku',
+                DB::raw('SUM(invoice_items.quantity) as total_quantity'),
+                DB::raw('SUM(invoice_items.amount) as total_sales')
+            )
+            ->groupBy(
+                'products.id',
+                'products.name',
+                'products.sku'
+            )
+            ->orderByDesc('total_quantity')
+            ->take(5)
+            ->get();
     }
 
     /*

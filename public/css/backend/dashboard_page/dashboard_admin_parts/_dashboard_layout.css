@@ -1,36 +1,79 @@
 /* ==========================================
-   DASHBOARD BACKGROUND
+   DASHBOARD LAYOUT
 ========================================== */
-
 .content-wrapper {
     background: var(--dashboard-background);
 }
-
 .content-header {
-    padding-top: 22px;
-    padding-bottom: 16px;
+    padding: 22px 1.5rem 16px;
 }
-
 .content-header h3 {
+    margin: 0;
     color: var(--dashboard-text);
     font-size: 25px;
     font-weight: 800;
     letter-spacing: -0.7px;
 }
-
 .content-header p {
+    margin: 6px 0 0;
     color: var(--dashboard-muted);
     font-size: 13px;
 }
-
-/* ==========================================
-   ADMIN DASHBOARD GRID
-========================================== */
-
 .dashboard-admin-grid {
     row-gap: 20px;
 }
-
 .dashboard-admin-grid > [class*="col-"] {
     display: flex;
+}
+.dashboard-admin-grid .dashboard-box {
+    width: 100%;
+}
+.dashboard-section {
+    margin-bottom: 22px;
+}
+.dashboard-section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.dashboard-panel {
+    min-width: 0;
+    background: var(--dashboard-surface);
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius);
+    box-shadow: var(--dashboard-shadow);
+}
+.dashboard-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--dashboard-border);
+}
+.dashboard-panel-title {
+    margin: 0;
+    color: var(--dashboard-text);
+    font-size: 15px;
+    font-weight: 800;
+}
+.dashboard-panel-subtitle {
+    margin: 5px 0 0;
+    color: var(--dashboard-muted);
+    font-size: 12px;
+}
+.dashboard-panel-body {
+    padding: 20px;
+}
+.dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dashboard-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+.dashboard-link:hover {
+    color: var(--dashboard-primary-dark);
 }

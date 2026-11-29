@@ -1,17 +1,20 @@
-
 /* ==========================================
-   PROSHARPOS - DASHBOARD VARIABLES
+   PROSHARPOS DASHBOARD VARIABLES
 ========================================== */
-
-:root {
-    --dashboard-primary: #2563eb;
-    --dashboard-primary-dark: #1d4ed8;
-    --dashboard-text: #172033;
-    --dashboard-muted: #718096;
-    --dashboard-border: #e8edf4;
-    --dashboard-surface: #ffffff;
-    --dashboard-background: #f5f8fc;
-    --dashboard-radius: 16px;
-    --dashboard-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
-    --dashboard-shadow-hover: 0 14px 30px rgba(15, 23, 42, 0.09);
+:root{
+    --dashboard-primary:#2563eb;
+    --dashboard-primary-dark:#1d4ed8;
+    --dashboard-primary-soft:#eff6ff;
+    --dashboard-text:#172033;
+    --dashboard-muted:#718096;
+    --dashboard-border:#e8edf4;
+    --dashboard-surface:#ffffff;
+    --dashboard-background:#f5f8fc;
+    --dashboard-radius:16px;
+    --dashboard-shadow:0 4px 18px rgba(15,23,42,.045);
+    --dashboard-shadow-hover:0 14px 30px rgba(15,23,42,.09);
+    --dashboard-success:#10b981;
+    --dashboard-warning:#f59e0b;
+    --dashboard-danger:#ef4444;
+    --dashboard-info:#0ea5e9;
 }
