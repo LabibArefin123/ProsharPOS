@@ -73,9 +73,12 @@
 
     {{-- CASHIER --}}
     @role('cashier')
-        <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_base.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_components.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_resp.css') }}">
+        <link rel="stylesheet"
+            href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_base.css') }}">
+        <link rel="stylesheet"
+            href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_components.css') }}">
+        <link rel="stylesheet"
+            href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_resp.css') }}">
         <div class="dashboard-role-content">
             @include('backend.dashboard_section.dashboard_part.cashier_section.part_1')
         </div>
@@ -83,6 +86,12 @@
 
     {{-- INVENTORY MANAGER --}}
     @role('inventory_manager')
+        <link rel="stylesheet"
+            href="{{ asset('css/backend/dashboard_page/dashboard_imanager_parts/dashboard_stat_base.css') }}">
+        <link rel="stylesheet"
+            href="{{ asset('css/backend/dashboard_page/dashboard_imanager_parts/dashboard_stat_components.css') }}">
+        <link rel="stylesheet"
+            href="{{ asset('css/backend/dashboard_page/dashboard_imanager_parts/dashboard_stat_resp.css') }}">
         <div class="dashboard-role-content">
             @include('backend.dashboard_section.dashboard_part.inventory_manager_section.part_1')
         </div>

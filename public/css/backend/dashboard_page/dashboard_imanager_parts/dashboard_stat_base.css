@@ -1,0 +1,124 @@
+/* ==========================================
+   PROSHARPOS - INVENTORY MANAGER
+   STAT CARDS BASE
+========================================== */
+
+.imanager-stats-row {
+    row-gap: 0;
+}
+
+/* Main Card */
+.imanager-stat-card {
+    --imanager-color: #0891b2;
+    --imanager-light: #ecfeff;
+    --imanager-border: #cffafe;
+
+    position: relative;
+
+    width: 100%;
+    min-height: 165px;
+
+    padding: 21px 22px;
+    margin-bottom: 24px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid var(--imanager-border);
+    border-radius: 13px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+}
+
+/* Info Theme */
+.imanager-stat-info {
+    --imanager-color: #0891b2;
+    --imanager-light: #ecfeff;
+    --imanager-border: #cffafe;
+}
+
+/* Warning Theme */
+.imanager-stat-warning {
+    --imanager-color: #d97706;
+    --imanager-light: #fffbeb;
+    --imanager-border: #fde68a;
+}
+
+/* Danger Theme */
+.imanager-stat-danger {
+    --imanager-color: #dc2626;
+    --imanager-light: #fef2f2;
+    --imanager-border: #fecaca;
+}
+
+/* Secondary Theme */
+.imanager-stat-secondary {
+    --imanager-color: #64748b;
+    --imanager-light: #f1f5f9;
+    --imanager-border: #e2e8f0;
+}
+
+/* Top Section */
+.imanager-stat-top {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+/* Label */
+.imanager-stat-label {
+    color: #64748b;
+
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+}
+
+/* Main Value */
+.imanager-stat-value {
+    position: relative;
+    z-index: 2;
+
+    margin: 18px 0 13px;
+
+    color: #172033;
+
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+.imanager-stat-footer {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.imanager-stat-footer i {
+    color: var(--imanager-color);
+    font-size: 12px;
+}

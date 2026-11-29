@@ -1,0 +1,67 @@
+/* ==========================================
+   INVENTORY MANAGER STAT RESPONSIVE
+========================================== */
+
+@media (max-width: 1199.98px) {
+    .imanager-stat-card {
+        min-height: 155px;
+        padding: 19px;
+    }
+
+    .imanager-stat-value {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .imanager-stat-card {
+        min-height: 145px;
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    .imanager-stat-label {
+        font-size: 12px;
+    }
+
+    .imanager-stat-value {
+        font-size: 25px;
+        margin: 16px 0 12px;
+    }
+
+    .imanager-stat-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+
+    .imanager-stat-footer {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .imanager-stat-card {
+        min-height: 135px;
+        padding: 16px;
+    }
+
+    .imanager-stat-value {
+        font-size: 23px;
+    }
+
+    .imanager-stat-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .imanager-stat-card,
+    .imanager-stat-icon,
+    .imanager-stat-accent,
+    .imanager-stat-card::after {
+        transition: none;
+    }
+}
