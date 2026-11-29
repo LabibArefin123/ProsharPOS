@@ -1,103 +1,219 @@
 /* ==========================================
-   ABOUT IMAGE AREA
+   ABOUT SECTION - IMAGE VISUAL
 ========================================== */
+
 #about .about-visual {
     position: relative;
     max-width: 600px;
     margin: 0 auto;
-    padding: 0 18px 18px 0;
+    padding: 0 20px 20px 0;
 }
+
+/* Image Frame */
+
 #about .about-image-frame {
     position: relative;
+    z-index: 1;
+
     padding: 10px;
     overflow: hidden;
+
     background: #ffffff;
-    border: 1px solid #e8edf3;
+    border: 1px solid #e1edf7;
     border-radius: 25px;
-    box-shadow: 0 25px 65px rgba(23, 36, 58, 0.12);
+
+    box-shadow:
+        0 25px 65px rgba(29, 91, 139, 0.12),
+        0 5px 15px rgba(29, 91, 139, 0.04);
 }
+
+#about .about-image-inner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+}
+
 #about .about-image {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1.12/1;
+
+    aspect-ratio: 1.12 / 1;
     object-fit: cover;
-    border-radius: 17px;
+
+    transform: scale(1.001);
+
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+#about .about-visual:hover .about-image {
+    transform: scale(1.045);
+}
+
+#about .about-image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        rgba(28, 139, 214, 0.06),
+        transparent 45%,
+        rgba(15, 95, 157, 0.08)
+    );
+
+    pointer-events: none;
+}
+
+/* Decorative Accent */
+
 #about .about-image-accent {
     position: absolute;
     right: 0;
     bottom: 0;
-    z-index: -1;
+    z-index: 0;
+
     width: 58%;
     height: 58%;
-    background: linear-gradient(135deg, #198754, #146c43);
+
+    background: linear-gradient(135deg, #50b6f3, #1683d0);
+
     border-radius: 25px;
 }
+
+/* Decorative Dots */
+
+#about .about-visual-decoration {
+    position: absolute;
+    top: -20px;
+    right: 5px;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(4, 7px);
+    gap: 8px;
+
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e1edf7;
+    border-radius: 12px;
+
+    box-shadow: 0 6px 20px rgba(29, 91, 139, 0.07);
+}
+
+#about .about-decoration-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #72bdf0;
+    border-radius: 50%;
+}
+
+/* Floating Image Badge */
+
 #about .about-image-badge {
     position: absolute;
     right: -5px;
     bottom: 45px;
+    z-index: 3;
+
     display: flex;
     align-items: center;
     gap: 12px;
-    max-width: 230px;
-    padding: 15px 19px;
-    background: #ffffff;
-    border: 1px solid #e9eef3;
+
+    max-width: 245px;
+    padding: 15px 18px;
+
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e0edf8;
     border-radius: 15px;
-    box-shadow: 0 15px 40px rgba(23, 36, 58, 0.14);
+
+    box-shadow: 0 15px 40px rgba(29, 91, 139, 0.14);
+
+    animation: aboutBadgeFloat 4s ease-in-out infinite;
 }
+
 #about .about-image-badge-icon {
     display: flex;
     flex: 0 0 42px;
     align-items: center;
     justify-content: center;
+
     width: 42px;
     height: 42px;
-    color: #198754;
-    background: #eaf7ef;
+
+    color: #1688dc;
+    background: #e7f4ff;
     border-radius: 12px;
+
     font-size: 18px;
 }
+
+#about .about-image-badge-content {
+    min-width: 0;
+}
+
 #about .about-image-badge strong {
     display: block;
-    color: #17243a;
-    font-size: 13px;
+
+    color: #172d42;
+    font-size: 12px;
     font-weight: 800;
-    line-height: 1.4;
+    line-height: 1.5;
 }
+
 #about .about-image-badge span {
     display: block;
     margin-top: 3px;
-    color: #7b8797;
-    font-size: 11px;
+
+    color: #7b8c9d;
+    font-size: 10px;
     line-height: 1.4;
 }
+
+@keyframes aboutBadgeFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE VISUAL
+========================================== */
+
 @media (max-width: 991.98px) {
     #about .about-visual {
         max-width: 650px;
     }
 }
+
 @media (max-width: 767.98px) {
     #about .about-visual {
         max-width: 580px;
-        padding-right: 12px;
-        padding-bottom: 12px;
+        padding-right: 13px;
+        padding-bottom: 13px;
     }
+
     #about .about-image-frame {
         padding: 7px;
         border-radius: 19px;
     }
-    #about .about-image {
+
+    #about .about-image-inner {
         border-radius: 13px;
     }
+
     #about .about-image-badge {
         right: -2px;
         bottom: 30px;
-        max-width: 205px;
+        max-width: 220px;
         padding: 12px 14px;
     }
+
     #about .about-image-badge-icon {
         flex-basis: 36px;
         width: 36px;
@@ -105,22 +221,31 @@
         font-size: 15px;
     }
 }
+
 @media (max-width: 480px) {
     #about .about-visual {
-        padding-right: 7px;
-        padding-bottom: 8px;
+        padding-right: 8px;
+        padding-bottom: 9px;
     }
+
     #about .about-image-badge {
         right: -3px;
         bottom: 20px;
         gap: 8px;
-        max-width: 185px;
+        max-width: 195px;
         padding: 10px 11px;
     }
+
     #about .about-image-badge strong {
         font-size: 11px;
     }
+
     #about .about-image-badge span {
         font-size: 10px;
+    }
+
+    #about .about-visual-decoration {
+        top: -12px;
+        right: 0;
     }
 }

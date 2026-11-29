@@ -1,0 +1,83 @@
+/* ==========================================
+   ABOUT SECTION - ANIMATIONS
+========================================== */
+
+/* Scroll Reveal */
+
+#about.about-motion-ready [data-about-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--about-delay, 0ms);
+}
+
+#about.about-motion-ready [data-about-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Highlight Reveal */
+
+#about.about-motion-ready [data-about-highlight] {
+    opacity: 0;
+    transform: translateY(18px);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--about-highlight-delay, 0ms);
+}
+
+#about.about-motion-ready [data-about-highlight].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Image Entrance */
+
+#about.about-motion-ready .about-visual {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#about.about-motion-ready [data-about-reveal].is-visible .about-visual {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   ABOUT - IMAGE 3D INTERACTION
+========================================== */
+
+#about .about-image-frame {
+    transform:
+        perspective(1000px)
+        rotateX(var(--about-rotate-x, 0deg))
+        rotateY(var(--about-rotate-y, 0deg));
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Pause floating badge for reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #about *,
+    #about *::before,
+    #about *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    #about.about-motion-ready [data-about-reveal],
+    #about.about-motion-ready [data-about-highlight] {
+        opacity: 1;
+        transform: none;
+    }
+}

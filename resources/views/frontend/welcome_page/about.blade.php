@@ -1,13 +1,7 @@
-
-
-{{-- ==========================================
-    ABOUT SECTION
-========================================== --}}
 <section id="about" class="content">
-    <div class="container about-container" data-aos="fade-up">
-
+    <div class="container about-container">
         {{-- About Header --}}
-        <div class="about-heading">
+        <div class="about-heading" data-about-reveal>
             <span class="about-eyebrow">
                 <i class="fas fa-building"></i>
                 Who We Are
@@ -24,34 +18,49 @@
         </div>
 
         <div class="row about-row">
-
             {{-- About Image --}}
-            <div class="col-lg-6">
+            <div class="col-lg-6" data-about-reveal>
                 <div class="about-visual">
+                    <div class="about-visual-decoration" aria-hidden="true">
+                        <span class="about-decoration-dot"></span>
+                        <span class="about-decoration-dot"></span>
+                        <span class="about-decoration-dot"></span>
+                        <span class="about-decoration-dot"></span>
+                    </div>
 
                     <div class="about-image-frame">
-                        <img src="{{ asset('uploads/images/welcome_page/about/about.png') }}"
-                            alt="ProsharPOS business management software" class="about-image" loading="lazy">
+
+                        <div class="about-image-inner">
+                            <img src="{{ asset('uploads/images/welcome_page/about/about.png') }}"
+                                alt="ProsharPOS business management software" class="about-image" loading="lazy">
+                        </div>
+
+                        <div class="about-image-overlay"></div>
+
                     </div>
 
                     <div class="about-image-accent"></div>
 
                     <div class="about-image-badge">
+
                         <div class="about-image-badge-icon">
                             <i class="fas fa-chart-line"></i>
                         </div>
 
-                        <div>
+                        <div class="about-image-badge-content">
                             <strong>Smarter Business Management</strong>
                             <span>Everything in one platform</span>
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
 
             {{-- About Content --}}
-            <div class="col-lg-6">
+            <div class="col-lg-6" data-about-reveal>
+
                 <div class="about-content">
 
                     <span class="about-content-label">
@@ -65,6 +74,7 @@
                     </h3>
 
                     <div class="about-text">
+
                         <p>
                             Our <strong>ProsharPOS</strong> is built to make running
                             your business simple and stress-free. From quick checkout
@@ -86,36 +96,34 @@
                             Friendly, intuitive, and secure—our software is your
                             trusted partner for everyday success.
                         </p>
+
                     </div>
 
                     {{-- Feature Highlights --}}
                     <div class="about-highlights">
 
-                        <div class="about-highlight">
+                        <div class="about-highlight" data-about-highlight>
                             <i class="fas fa-boxes"></i>
                             <span>Smart Inventory Management</span>
                         </div>
 
-                        <div class="about-highlight">
+                        <div class="about-highlight" data-about-highlight>
                             <i class="fas fa-chart-pie"></i>
                             <span>Real-Time Sales Insights</span>
                         </div>
 
-                        <div class="about-highlight">
+                        <div class="about-highlight" data-about-highlight>
                             <i class="fas fa-users"></i>
                             <span>Customer Management</span>
                         </div>
 
-                        <div class="about-highlight">
+                        <div class="about-highlight" data-about-highlight>
                             <i class="fas fa-store"></i>
                             <span>Multi-Business Support</span>
                         </div>
-
                     </div>
-
                 </div>
             </div>
-
         </div>
     </div>
 </section>

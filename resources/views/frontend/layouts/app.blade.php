@@ -37,6 +37,14 @@
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/footer_part/footer_content.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/footer_part/footer_resp.css') }}">
 
+    {{-- About Section in Welcome Page Start --}}
+    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/about_part/about_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/about_part/about_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/about_part/about_visual.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/about_part/about_content.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/about_part/about_animation.css') }}">
+    {{-- About Section in Welcome Page End --}}
+
     {{-- Hero Section in Welcome Page Start --}}
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/hero_part/hero_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/hero_part/hero_content.css') }}">
@@ -86,11 +94,14 @@
     {{-- Service Part in Welcome Page End --}}
     {{-- Experience Section Part In Welcome Page Start --}}
     <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_base.css') }}">
-    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_header.css') }}">
+    <link
+        rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_header.css') }}">
     <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_card.css') }}">
     <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_path.css') }}">
-    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_animation.css') }}">
-    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_responsive.css') }}">
+    <link
+        rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_animation.css') }}">
+    <link
+        rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_responsive.css') }}">
     {{-- Experience Section Part In Welcome Page End --}}
     {{-- FAQ Part in Welcome Page Start --}}
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_base.css') }}">
@@ -109,64 +120,39 @@
         </main>
     </div>
     <!-- Bootstrap JS + dependencies -->
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000, // Animation duration
-            easing: 'ease-in-out', // Easing style
-            once: true, // Only animate once
-        });
-    </script>
-
-    {{-- Start of second --}}
+    
+    {{--  CURRENT DATE & TIME --}}
     @if (!request()->is('login'))
-        <script>
-            function updateDateTime() {
-                const now = new Date();
-
-                const options = {
-                    weekday: 'long',
-                    day: '2-digit',
-                    month: 'long',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: true,
-                };
-
-                const formatted = now.toLocaleString('en-US', options);
-
-                const dateTimeEl = document.getElementById('currentDateTime');
-                if (dateTimeEl) {
-                    dateTimeEl.textContent = formatted;
-                }
-            }
-
-            // Run immediately
-            updateDateTime();
-
-            // Update every second
-            setInterval(updateDateTime, 1000);
-        </script>
+        <script src="{{ asset('js/frontend/custom_datetime.js') }}" defer></script>
     @endif
 
     {{-- End of second --}}
     <script src="{{ asset('js/frontend/welcome_page/custom_qa.js') }}" defer></script>
+    {{-- Hero Section JS Start --}}
     <script src="{{ asset('js/frontend/welcome_page/hero_part/hero_slider.js') }}"></script>
     <script src="{{ asset('js/frontend/welcome_page/hero_part/hero_autoplay.js') }}"></script>
+    {{-- Hero Section JS End --}}
 
-    {{-- FEATURES ANIMATIONS --}}
+    {{-- About Section JS Start --}}
+    <script src="{{ asset('js/frontend/welcome_page/about_part/about_scroll_animation.js') }}" defer></script>
+    <script src="{{ asset('js/frontend/welcome_page/about_part/about_image_interaction.js') }}" defer></script>
+    <script src="{{ asset('js/frontend/welcome_page/about_part/about_animation_controller.js') }}" defer></script>
+    {{-- About Section JS End --}}
+
+    {{-- Feature Section JS Start --}}
     <script src="{{ asset('js/frontend/welcome_page/feature_part/feature_scroll_animation.js') }}" defer></script>
     <script src="{{ asset('js/frontend/welcome_page/feature_part/feature_card_interaction.js') }}" defer></script>
     <script src="{{ asset('js/frontend/welcome_page/feature_part/feature_animation_controller.js') }}" defer></script>
-    {{-- Experience Section JS --}}
+    {{-- Feature Section JS End --}}
+
+    {{-- Experience Section JS Start --}}
     <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_scroll_animation.js') }}" defer></script>
     <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_path_animation.js') }}" defer></script>
-    <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_animation_controller.js') }}" defer></script>
+    <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_animation_controller.js') }}" defer>
+    </script>
+    {{-- Experience Section JS End --}}
 </body>
 
 </html>
