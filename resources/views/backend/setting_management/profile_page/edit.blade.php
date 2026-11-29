@@ -2,7 +2,7 @@
 
  @section('title', 'Edit User Profile')
 
- @section('adminlte_css')
+ @section('css')
      <link rel="stylesheet" href="{{ asset('css/backend/profile_page/edit_page/edit_base.css') }}">
      <link rel="stylesheet" href="{{ asset('css/backend/profile_page/edit_page/edit_header.css') }}">
      <link rel="stylesheet" href="{{ asset('css/backend/profile_page/edit_page/edit_form.css') }}">
@@ -16,7 +16,8 @@
 
  @section('content')
      <div class="container-fluid profile-edit-page">
-         <form action="{{ route('user_profile_update') }}" method="POST" enctype="multipart/form-data" id="profileUpdateForm">
+         <form action="{{ route('user_profile_update') }}" method="POST" enctype="multipart/form-data"
+             id="profileUpdateForm">
              @csrf
              @method('PUT')
              {{-- Profile Edit Header --}}

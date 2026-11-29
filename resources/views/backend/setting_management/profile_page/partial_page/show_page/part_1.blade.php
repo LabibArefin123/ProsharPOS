@@ -3,7 +3,10 @@
 
       <div class="profile-hero-content">
           <div class="profile-avatar-wrapper">
-              <img src="{{ $user->adminlte_image() }}" class="profile-avatar" alt="{{ $user->name }}">
+              <img src="{{ $user->profile_picture && file_exists(public_path($user->profile_picture))
+                  ? asset($user->profile_picture)
+                  : asset('uploads/images/default.jpg') }}"
+                  class="profile-avatar" alt="{{ $user->name }}">
               <span class="profile-avatar-status"></span>
           </div>
 

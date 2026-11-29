@@ -1,0 +1,78 @@
+
+/* ==========================================
+   DASHBOARD STAT CARD RESPONSIVE
+========================================== */
+
+@media (max-width: 1199.98px) {
+
+    .dashboard-stat-card {
+        min-height: 145px;
+        padding: 21px;
+    }
+
+    .dashboard-stat-value {
+        font-size: 26px;
+    }
+
+    .dashboard-stat-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .dashboard-stat-card {
+        min-height: 135px;
+        padding: 19px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-stat-label {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-stat-value {
+        font-size: 24px;
+    }
+
+    .dashboard-stat-description {
+        font-size: 10px;
+    }
+
+    .dashboard-stat-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .dashboard-stat-card {
+        min-height: 125px;
+        padding: 16px;
+    }
+
+    .dashboard-stat-value {
+        font-size: 21px;
+    }
+
+    .dashboard-stat-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-stat-card,
+    .dashboard-stat-icon,
+    .dashboard-stat-decoration {
+        transition: none;
+    }
+}

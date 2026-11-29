@@ -7,15 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 @stop
 
-@section('adminlte_css')
-    {{-- Font Awesome 7 --}}
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-
-    {{-- Select2 CDN --}}
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/css/select2.min.css">
-
+@section('css')
     {{-- POS Stylesheets --}}
     <link rel="stylesheet" href="{{ asset('css/backend/pos_page/pos_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/pos_page/pos_header.css') }}">

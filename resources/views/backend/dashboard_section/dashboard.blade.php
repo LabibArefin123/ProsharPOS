@@ -2,7 +2,7 @@
 
 @section('title', 'Business Dashboard')
 
-@section('adminlte_css')
+@section('css')
     @parent
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/_dashboard_header.css') }}">
     {{-- Dashboard Variables --}}
@@ -27,7 +27,8 @@
     <link rel="stylesheet"
         href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics_modal.css') }}">
     {{-- Blade Class Compatibility --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css') }}">
     {{-- Responsive --}}
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_resp.css') }}">
 @stop
@@ -72,6 +73,9 @@
 
     {{-- CASHIER --}}
     @role('cashier')
+        <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_base.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_components.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_cashier_parts/dashboard_stat_resp.css') }}">
         <div class="dashboard-role-content">
             @include('backend.dashboard_section.dashboard_part.cashier_section.part_1')
         </div>

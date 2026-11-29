@@ -188,8 +188,6 @@
     </script>
     <!-- end of data table format table -->
 
-    <!-- start of manual search -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
 @section('plugins.Datatables', true)
 @stop

@@ -1,0 +1,133 @@
+/* ==========================================
+   PROSHARPOS DASHBOARD STAT CARDS
+   BASE STYLES
+========================================== */
+
+.dashboard-stat-card {
+    --stat-color: #2563eb;
+    --stat-light: #eff6ff;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 155px;
+    width: 100%;
+
+    padding: 24px;
+    margin-bottom: 24px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-left: 4px solid var(--stat-color);
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.045);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+/* Primary Theme */
+.dashboard-stat-primary {
+    --stat-color: #2563eb;
+    --stat-light: #eff6ff;
+}
+
+/* Success Theme */
+.dashboard-stat-success {
+    --stat-color: #16a34a;
+    --stat-light: #f0fdf4;
+}
+
+/* Card Content */
+.dashboard-stat-content {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+/* Card Label */
+.dashboard-stat-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Main Value */
+.dashboard-stat-value {
+    margin: 0 0 12px;
+
+    color: #172033;
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+.dashboard-stat-value small {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+/* Description */
+.dashboard-stat-description {
+    display: inline-flex;
+    align-items: center;
+
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Main Icon */
+.dashboard-stat-icon {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 58px;
+    height: 58px;
+
+    margin-left: 12px;
+
+    color: var(--stat-color);
+    background: var(--stat-light);
+
+    border-radius: 14px;
+
+    font-size: 24px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-icon {
+    transform: scale(1.08) rotate(-5deg);
+}

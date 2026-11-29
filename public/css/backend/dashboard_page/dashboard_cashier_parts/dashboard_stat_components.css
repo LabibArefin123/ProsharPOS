@@ -1,0 +1,58 @@
+
+/* ==========================================
+   DASHBOARD STAT CARD COMPONENTS
+========================================== */
+
+/* Decorative Background Circle */
+.dashboard-stat-decoration {
+    position: absolute;
+    right: -35px;
+    bottom: -55px;
+
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    background: var(--stat-light);
+    opacity: 0.75;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.3s ease;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-decoration {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+/* Secondary Decorative Circle */
+.dashboard-stat-decoration::before {
+    content: "";
+
+    position: absolute;
+    top: -35px;
+    left: -35px;
+
+    width: 90px;
+    height: 90px;
+
+    border: 1px solid var(--stat-color);
+    border-radius: 50%;
+
+    opacity: 0.10;
+}
+
+/* Icon Hover */
+.dashboard-stat-card:hover .dashboard-stat-icon {
+    background: var(--stat-light);
+}
+
+/* Focus Accessibility */
+.dashboard-stat-card:focus-within {
+    outline: 2px solid var(--stat-color);
+    outline-offset: 3px;
+}
