@@ -12,8 +12,8 @@ class BankBalanceSeeder extends Seeder
     public function run(): void
     {
         $balances = [
-            'admin' => 500000,
-            'manager' => 100000,
+            'admin' => 5000000,
+            'manager' => 1000000,
             'cashier' => 30000,
             'imanager' => 50000,
             'accountant' => 75000,

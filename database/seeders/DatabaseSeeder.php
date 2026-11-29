@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
 
             // WarehouseSeeder::class,
             // ManufacturerSeeder::class,
+
             // Inventory
             // ProductSeeder::class,
             // StorageSeeder::class,
@@ -38,14 +39,26 @@ class DatabaseSeeder extends Seeder
             InvoiceSeeder::class,
             PettyCashSeeder::class,
 
+            SalesSeeder::class,
+            SalesItemSeeder::class,
+            SalesReturnSeeder::class,
+            PaymentSeeder::class,
+
+            // Purchase records
+            PurchaseSeeder::class,
+            PurchaseReturnSeeder::class,
+
+            // Inventory management
+            ProductDamageSeeder::class,
+            ProductExpirySeeder::class,
+            ProductInspectionSeeder::class,
+
             // Other modules - enable when needed
             // CustomerSeeder::class,
             // PettyCashSeeder::class,
             // StorageSeeder::class,
             // StockMovementSeeder::class,
             // ManufacturerSeeder::class,
-            // ProductInspectionSeeder::class,
-            // ViewPermissionSeeder::class,
         ]);
     }
 }

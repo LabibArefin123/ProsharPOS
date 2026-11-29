@@ -31,7 +31,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($damages as $damage)
+                    @forelse ($damages as $damage)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $damage->product->name ?? '-' }}</td>
@@ -44,7 +44,7 @@
                             <td>{{ $damage->damage_solution ?? '-' }}</td>
                             <td>
                                 @if ($damage->damage_image)
-                                    <img src="{{ asset($damage->damage_image) }}" width="50" class="img-thumbnail">
+                                    <img src="{{ asset($damage->damage_image) }}" class="img-thumbnail">
                                 @else
                                     -
                                 @endif
@@ -68,7 +68,13 @@
                                 </form>
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No products found.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

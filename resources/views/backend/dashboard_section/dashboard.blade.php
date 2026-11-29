@@ -4,46 +4,32 @@
 
 @section('adminlte_css')
     @parent
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_header.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_header.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/_dashboard_header.css') }}">
     {{-- Dashboard Variables --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_variables.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_variables.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_variables.css') }}">
     {{-- Dashboard Layout --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_layout.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_layout.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_layout.css') }}">
     {{-- Dashboard Welcome --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_welcome.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_welcome.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_welcome.css') }}">
     {{-- Dashboard Statistics --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_summary.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_summary.css')) }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_summary.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics.css') }}">
     {{-- Dashboard Components --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_components.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_components.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_components.css') }}">
     {{-- Dashboard Sections --}}
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_sales.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_activity.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_inventory.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_approvals.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_products.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_sales.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_sales.css')) }}">
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_quick_actions.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_activity.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_activity.css')) }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_inventory.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_inventory.css')) }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_approvals.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_approvals.css')) }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_products.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_products.css')) }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_quick_actions.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_quick_actions.css')) }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics_modal.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics_modal.css')) }}">
+        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_statistics_modal.css') }}">
     {{-- Blade Class Compatibility --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_blade_classes.css') }}">
     {{-- Responsive --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_resp.css') }}?v={{ filemtime(public_path('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_resp.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_admin_parts/_dashboard_resp.css') }}">
 @stop
 
 

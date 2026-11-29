@@ -90,7 +90,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="12" class="text-center text-muted">No payments found.</td>
+                            <td colspan="15" class="text-center text-muted">No payments found.</td>
                         </tr>
                     @endforelse
                 </tbody>

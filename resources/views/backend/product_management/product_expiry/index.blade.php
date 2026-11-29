@@ -15,7 +15,7 @@
 @section('content')
     <div class="card">
         <div class="card-body">
-            <table class="table table-bordered table-striped">
+            <table class="table table-bordered table-striped" id="dataTables">
                 <thead class="bg-dark">
                     <tr>
                         <th>ID</th>
@@ -27,9 +27,9 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($expiries as $expire)
+                    @forelse ($expiries as $expire)
                         <tr>
-                            <td>{{ $expire->id }}</td>
+                            <td>{{ $iteration->loop }}</td>
                             <td>{{ $expire->product_name }}</td>
                             <td>{{ $expire->batch_no }}</td>
                             <td>{{ $expire->expiry_date }}</td>
@@ -52,12 +52,15 @@
                                 </form>
                             </td>
                         </tr>
-                    @endforeach
-                </tbody>
-
-            </table>
-
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    No products found.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
-
-@stop
+    @stop

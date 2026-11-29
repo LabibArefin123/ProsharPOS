@@ -40,8 +40,7 @@
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>
-                                <img src="{{ asset($store->image_path ?? 'images/default.jpg') }}" alt="{{ $store->name }}"
-                                    class="img-thumbnail" style="width: 60px; height: 60px;">
+                                <img src="{{ asset($store->image_path ?? 'images/default.jpg') }}" alt="{{ $store->name }}" class="img-thumbnail">
                             </td>
                             <td>{{ $store->product->name ?? '-' }}</td>
                             <td>{{ $store->manufacturer->name ?? '-' }}</td>

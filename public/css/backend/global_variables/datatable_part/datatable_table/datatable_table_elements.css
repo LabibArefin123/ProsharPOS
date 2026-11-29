@@ -50,8 +50,8 @@ table.dataTable td .datatable-image-wrapper {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 50px !important;
-    height: 50px !important;
+    width: 25px !important;
+    height: 25px !important;
     min-width: 50px !important;
     min-height: 50px !important;
     max-width: 50px !important;

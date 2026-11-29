@@ -15,25 +15,35 @@
     <!-- Toast Image Editor -->
     <link rel="stylesheet" href="https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.min.css">
     {{-- ProsharPOS Global Styles --}}
+    {{-- ProsharPOS Global Styles --}}
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/global_css/global_variables.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/global_css/global_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/global_css/global_forms.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/global_css/global_components.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/global_css/global_resp.css') }}">
 
-    {{-- ProsharPOS DataTables Styles --}}
+    {{-- DataTables Styles --}}
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/datatable_part/datatable_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/datatable_part/datatable_controls.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/datatable_part/datatable_table.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/datatable_part/datatable_resp.css') }}">
+
+    {{-- Other Global Styles --}}
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/global_css/global_adminlte_override.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/shared_modal/all_modal.css') }}">
 
+    {{-- Image Modal --}}
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/image_modal/image_modal_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/image_modal/image_modal_content.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/image_modal/image_modal_resp.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/image_modal/image_modal_info.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/global_variables/image_modal/image_modal_animation.css') }}">
+
+    {{-- Profile Dropdown: Load Last --}}
+    <link rel="stylesheet" href="{{ asset('css/backend/global_variables/profile_dropdown/profile_dropdown_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/global_variables/profile_dropdown/profile_dropdown_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/global_variables/profile_dropdown/profile_dropdown_items.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/global_variables/profile_dropdown/profile_dropdown_resp.css') }}">
 @stop
 
 <!-- start of language auto-translate -->
