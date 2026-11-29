@@ -2,7 +2,7 @@
 
 @section('title', 'System Users')
 
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_base.css') }}">
     <link rel="stylesheet"
         href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_header.css') }}">

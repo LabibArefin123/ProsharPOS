@@ -2,7 +2,7 @@
 
 @section('title', 'Permissions List')
 
-@section('adminlte_css')
+@section('css')
     {{-- Permission Generator --}}
     <link rel="stylesheet"
         href="{{ asset('css/backend/setting_management/permission/index_page/permission_generator.css') }}">

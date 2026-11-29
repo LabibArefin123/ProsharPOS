@@ -2,7 +2,7 @@
 
 @section('title', 'Edit System User')
 
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/form_part/form_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/form_part/form_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/form_part/form_fields.css') }}">

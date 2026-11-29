@@ -2,7 +2,7 @@
 
 @section('title', 'Edit Role')
 
-@section('adminlte_css')
+@section('css')
 <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_base.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_header.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_fields.css') }}">

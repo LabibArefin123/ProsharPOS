@@ -1,15 +1,20 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Banned Users')
 
-@section('adminlte_css')
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_base.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_table.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_status.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_actions.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_resp.css') }}">
+@section('css')
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_base.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_header.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_table.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_status.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_actions.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_resp.css') }}">
 @stop
 
 @section('content_header')
@@ -118,8 +123,7 @@
                                 </td>
 
                                 <td>
-                                    <span class="ban-reason-text"
-                                        title="{{ $ban->ban_reason ?? 'Not Provided' }}">
+                                    <span class="ban-reason-text" title="{{ $ban->ban_reason ?? 'Not Provided' }}">
                                         {{ $ban->ban_reason ?: 'Not Provided' }}
                                     </span>
                                 </td>
@@ -140,8 +144,7 @@
 
                                 <td class="text-center">
                                     @if ($ban->is_banned)
-                                        <form action="{{ route('ban_users.destroy', $ban->id) }}"
-                                            method="POST"
+                                        <form action="{{ route('ban_users.destroy', $ban->id) }}" method="POST"
                                             class="ban-unban-form"
                                             onsubmit="return confirm('Are you sure you want to unban this user?');">
                                             @csrf

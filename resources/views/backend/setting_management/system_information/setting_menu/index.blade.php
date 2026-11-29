@@ -2,8 +2,7 @@
 @extends('adminlte::page')
 
 @section('title', 'System Settings')
-
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/backend/setting_page/setting_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_page/setting_accordion.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_page/setting_items.css') }}">

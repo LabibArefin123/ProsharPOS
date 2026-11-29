@@ -7,7 +7,7 @@
     <h1>Update Permission</h1>
 @stop
 
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet"
         href="{{ asset('css/backend/setting_management/permission/edit_page/permission_edit.css') }}">
 @stop

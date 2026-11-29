@@ -12,7 +12,7 @@
     </div>
 @stop
 
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/backend/transaction_management/payment/transaction_history.css') }}">
 @stop
 

@@ -2,7 +2,7 @@
 
 @section('title', 'Role List')
 
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/index_page/role_index_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/index_page/role_index_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/index_page/role_index_table.css') }}">

@@ -17,7 +17,7 @@
     </div>
 @stop
 
-@section('adminlte_css')
+@section('css')
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/show_page/permission_show.css') }}">
 @stop
 
