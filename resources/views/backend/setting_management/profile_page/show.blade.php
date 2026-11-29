@@ -3,11 +3,11 @@
  @section('title', 'User Profile')
 
  @section('adminlte_css')
-     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/profile_base.css') }}">
-     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/profile_header.css') }}">
-     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/profile_info.css') }}">
-     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/profile_transactions.css') }}">
-     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/profile_responsive.css') }}">
+     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/show_page/profile_base.css') }}">
+     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/show_page/profile_header.css') }}">
+     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/show_page/profile_info.css') }}">
+     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/show_page/profile_transactions.css') }}">
+     <link rel="stylesheet" href="{{ asset('css/backend/profile_page/show_page/profile_responsive.css') }}">
  @stop
 
  @section('content_header')
