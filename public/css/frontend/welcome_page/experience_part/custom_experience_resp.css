@@ -1,0 +1,84 @@
+/* ==========================================
+   EXPERIENCE SECTION - RESPONSIVE
+========================================== */
+
+@media (max-width: 991.98px) {
+    .experience-section {
+        padding: 75px 0 !important;
+    }
+
+    .experience-timeline {
+        margin-top: 45px;
+    }
+
+    .experience-path {
+        display: none;
+    }
+
+    .experience-box {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .experience-section {
+        padding: 60px 0 !important;
+    }
+
+    .experience-title {
+        font-size: 29px;
+    }
+
+    .experience-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .experience-timeline {
+        margin-top: 35px;
+    }
+
+    .experience-box {
+        min-height: auto;
+        padding: 23px 20px;
+    }
+
+    .experience-card-top {
+        margin-bottom: 20px;
+    }
+
+    .experience-icon-wrapper {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 18px;
+        font-size: 24px;
+    }
+
+    .experience-box-title {
+        font-size: 16px;
+    }
+
+    .experience-box-description {
+        font-size: 13px;
+    }
+
+    .experience-bottom {
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .experience-bottom p {
+        line-height: 1.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-section *,
+    .experience-section *::before,
+    .experience-section *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

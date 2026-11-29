@@ -1,0 +1,108 @@
+
+/* ==========================================
+   EXPERIENCE SECTION - CARDS
+========================================== */
+
+.experience-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 27px;
+}
+
+.experience-number {
+    color: #9bbbd4;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.experience-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+
+    color: #3684b8;
+    background: #edf7ff;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.experience-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #32a4ed;
+    box-shadow: 0 0 0 3px rgba(50, 164, 237, 0.12);
+}
+
+.experience-icon-wrapper {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 23px;
+
+    color: #1688dc;
+    background: linear-gradient(135deg, #e4f4ff, #d2ebff);
+    border: 1px solid #cce8ff;
+    border-radius: 18px;
+
+    font-size: 27px;
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        color 0.4s ease;
+}
+
+.experience-box:hover .experience-icon-wrapper {
+    transform: rotate(-7deg) scale(1.08);
+    color: #ffffff;
+    background: linear-gradient(135deg, #2196e5, #0876c8);
+}
+
+.experience-box-title {
+    margin-bottom: 13px;
+    color: #233d54;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.experience-box-description {
+    margin-bottom: 22px;
+    color: #7b8c9d;
+
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.experience-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #edf2f7;
+
+    color: #2187cc;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.experience-card-footer i {
+    transition: transform 0.3s ease;
+}
+
+.experience-box:hover .experience-card-footer i {
+    transform: translateX(5px);
+}

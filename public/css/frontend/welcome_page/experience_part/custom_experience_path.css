@@ -1,0 +1,149 @@
+/* ==========================================
+   EXPERIENCE SECTION - CONNECTING PATH
+========================================== */
+
+.experience-path {
+    position: absolute;
+    top: 50%;
+    left: 7%;
+    right: 7%;
+    height: 3px;
+
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+
+    transform: translateY(-50%);
+}
+
+.experience-path-line {
+    position: absolute;
+    inset: 0;
+
+    background: #c5e4fa;
+    border-radius: 10px;
+}
+
+.experience-path-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 35%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #168fe2,
+        #72c8ff,
+        transparent
+    );
+
+    border-radius: 10px;
+    animation: experiencePathFlow 4s linear infinite;
+}
+
+.experience-path-dot {
+    position: absolute;
+    top: 50%;
+
+    width: 13px;
+    height: 13px;
+
+    background: #ffffff;
+    border: 3px solid #168fe2;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 5px rgba(22, 143, 226, 0.12),
+        0 0 15px rgba(22, 143, 226, 0.2);
+
+    transform: translate(-50%, -50%);
+    animation: experienceDotPulse 2.5s ease-in-out infinite;
+}
+
+.experience-dot-one {
+    left: 0%;
+    animation-delay: 0s;
+}
+
+.experience-dot-two {
+    left: 33.333%;
+    animation-delay: 0.4s;
+}
+
+.experience-dot-three {
+    left: 66.666%;
+    animation-delay: 0.8s;
+}
+
+.experience-dot-four {
+    left: 100%;
+    animation-delay: 1.2s;
+}
+
+@keyframes experiencePathFlow {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(310%);
+    }
+}
+
+@keyframes experienceDotPulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 4px rgba(22, 143, 226, 0.1),
+            0 0 10px rgba(22, 143, 226, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 8px rgba(22, 143, 226, 0.13),
+            0 0 20px rgba(22, 143, 226, 0.25);
+    }
+}
+
+/* Bottom note */
+
+.experience-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    margin-top: 45px;
+    padding: 18px 20px;
+
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #d7ebfa;
+    border-radius: 14px;
+}
+
+.experience-bottom-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #1688dc;
+    background: #e4f3ff;
+    border-radius: 50%;
+}
+
+.experience-bottom p {
+    margin: 0;
+    color: #73879a;
+    font-size: 13px;
+}
+
+.experience-bottom strong {
+    color: #2187cc;
+}

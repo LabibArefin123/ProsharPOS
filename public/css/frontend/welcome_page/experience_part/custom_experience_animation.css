@@ -1,0 +1,31 @@
+/* ==========================================
+   EXPERIENCE SECTION - ANIMATIONS
+========================================== */
+
+/* Scroll Reveal */
+
+.experience-motion-ready [data-experience-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--experience-delay, 0ms);
+}
+
+.experience-motion-ready [data-experience-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-motion-ready [data-experience-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

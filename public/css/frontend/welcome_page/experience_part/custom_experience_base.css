@@ -1,0 +1,64 @@
+/* ==========================================
+   EXPERIENCE SECTION - BASE
+========================================== */
+
+.experience-section {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 !important;
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(91, 177, 255, 0.12),
+            transparent 28%
+        ),
+        linear-gradient(180deg, #f3faff 0%, #eaf6ff 100%);
+}
+
+.experience-container {
+    position: relative;
+    max-width: 1250px;
+    z-index: 1;
+}
+
+.experience-timeline {
+    position: relative;
+    margin-top: 58px;
+}
+
+.experience-row {
+    position: relative;
+    z-index: 2;
+}
+
+.experience-box {
+    position: relative;
+    height: 100%;
+    min-height: 340px;
+    padding: 27px 23px 22px;
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dcecf9;
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 28px rgba(32, 100, 155, 0.07),
+        0 2px 5px rgba(32, 100, 155, 0.03);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.experience-box:hover {
+    transform: translateY(-9px);
+    border-color: #9bcfff;
+
+    box-shadow:
+        0 20px 45px rgba(39, 130, 203, 0.13),
+        0 5px 12px rgba(39, 130, 203, 0.06);
+}
+

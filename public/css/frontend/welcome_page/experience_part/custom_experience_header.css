@@ -1,0 +1,47 @@
+/* ==========================================
+   EXPERIENCE SECTION - HEADER
+========================================== */
+
+.experience-header {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.experience-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 17px;
+    margin-bottom: 17px;
+
+    color: #1684d2;
+    background: #e0f2ff;
+    border: 1px solid #c7e6ff;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.experience-title {
+    margin-bottom: 16px;
+    color: #172d42;
+
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.experience-title span {
+    color: #1688dc;
+}
+
+.experience-description {
+    max-width: 800px;
+    margin: 0 auto;
+
+    color: #718397;
+    font-size: 15px;
+    line-height: 1.85;
+}

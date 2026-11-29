@@ -37,7 +37,6 @@
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/footer_part/footer_brand.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/footer_part/footer_content.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/global_page/footer_part/footer_resp.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/custom_improvement.css') }}">
 
     {{-- Hero Section in Welcome Page Start --}}
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/hero_part/hero_base.css') }}">
@@ -86,13 +85,21 @@
     <link rel="stylesheet"
         href="{{ asset('css/frontend/welcome_page/service_part/custom_service_responsive.css') }}">
     {{-- Service Part in Welcome Page End --}}
+    {{-- Experience Section Part In Welcome Page Start --}}
+    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_base.css') }}">
+    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_header.css') }}">
+    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_card.css') }}">
+    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_path.css') }}">
+    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_animation.css') }}">
+    <link rel="stylesheet"href="{{ asset('css/frontend/welcome_page/experience_part/custom_experience_responsive.css') }}">
+    {{-- Experience Section Part In Welcome Page End --}}
     {{-- FAQ Part in Welcome Page Start --}}
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_item.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_icon.css') }}">
     <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_animation.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend/welcome_page/faq_part/custom_faq_resp.css') }}">
     {{-- FAQ Part in Welcome Page End --}}
 </head>
 
@@ -157,6 +164,10 @@
     <script src="{{ asset('js/frontend/welcome_page/feature_part/feature_scroll_animation.js') }}" defer></script>
     <script src="{{ asset('js/frontend/welcome_page/feature_part/feature_card_interaction.js') }}" defer></script>
     <script src="{{ asset('js/frontend/welcome_page/feature_part/feature_animation_controller.js') }}" defer></script>
+    {{-- Experience Section JS --}}
+    <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_scroll_animation.js') }}" defer></script>
+    <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_path_animation.js') }}" defer></script>
+    <script src="{{ asset('js/frontend/welcome_page/experience_part/experience_animation_controller.js') }}" defer></script>
 </body>
 
 </html>
